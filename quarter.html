@@ -13,38 +13,42 @@
   - 주소로 고정: ?view=year&layout=7&theme=dark&holiday=off
   - 확인용: ?d=2026-12-15 로 오늘 날짜 흉내
 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #ffffff; --border: #ececeb; --text: #37352f; --muted: #9b9a97; --hover: #f5f5f4;
+    --hand: "Jua", "Gowun Dodum", "Apple SD Gothic Neo", sans-serif;
+    --soft: "Gowun Dodum", "Apple SD Gothic Neo", sans-serif;
+    --bg: #fffefa; --border: #ebe7dc; --text: #37352f; --muted: #9b9a97; --hover: #f5f5f4;
     --past: #34c47c; --today: #2383e2; --future: #e3e2e0; --holiday: #f2b8b5; --track: #efeeec;
   }
   :root[data-theme="dark"] {
-    --bg: #191919; --border: #2f2f2f; --text: #e6e6e4; --muted: #7d7c78; --hover: #252525;
+    --bg: #1c1c1a; --border: #303029; --text: #e6e6e4; --muted: #7d7c78; --hover: #252525;
     --future: #2f2f2f; --holiday: #6b3b3a; --track: #2a2a2a;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #191919; --border: #2f2f2f; --text: #e6e6e4; --muted: #7d7c78; --hover: #252525;
+      --bg: #1c1c1a; --border: #303029; --text: #e6e6e4; --muted: #7d7c78; --hover: #252525;
       --future: #2f2f2f; --holiday: #6b3b3a; --track: #2a2a2a;
     }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: transparent; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
-         color: var(--text); padding: 4px; }
+  body { font-family: var(--soft); color: var(--text); padding: 4px; -webkit-font-smoothing: antialiased; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-  .card { position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px 12px; }
+  .card { position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px 12px; }
 
   .head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .nav { display: flex; align-items: center; gap: 2px; min-width: 0; }
   .nav button.arrow { width: 20px; height: 22px; border-radius: 5px; color: var(--muted); font-size: 14px; line-height: 1; }
   .nav button.arrow:hover, .more:hover { background: var(--hover); color: var(--text); }
-  .title { font-size: 15px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; padding: 0 2px; border-radius: 5px; }
-  .title span { color: var(--muted); font-weight: 600; }
+  .title { font-family: var(--hand); font-size: 17px; font-weight: 400; letter-spacing: -0.2px; white-space: nowrap; padding: 0 2px; border-radius: 5px; }
+  .title span { color: var(--muted); }
   .title:hover { background: var(--hover); }
   .right { display: flex; align-items: center; gap: 2px; }
-  .left { font-size: 12px; color: var(--past); font-weight: 700; white-space: nowrap; }
-  .left span { color: var(--muted); font-weight: 600; }
+  .left { font-family: var(--hand); font-size: 14px; color: var(--past); white-space: nowrap; }
+  .left span { color: var(--muted); font-size: 12px; }
   .more { width: 22px; height: 22px; border-radius: 5px; color: var(--muted); font-size: 14px; letter-spacing: -1px;
           opacity: 0; transition: opacity .15s; }
   .card:hover .more, .more.open { opacity: 1; }
@@ -62,11 +66,11 @@
 
   .quads { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
   .quad .label { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-bottom: 4px; }
-  .quad .label b { color: var(--text); font-weight: 700; }
+  .quad .label b { color: var(--text); font-family: var(--hand); font-weight: 400; font-size: 12px; }
   .quad.now .label b { color: var(--today); }
 
   .foot { margin-top: 10px; display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
-  .foot .date { color: var(--text); font-weight: 600; white-space: nowrap; }
+  .foot .date { color: var(--text); font-family: var(--hand); font-size: 13px; white-space: nowrap; }
   .bar { flex: 1; height: 4px; border-radius: 2px; background: var(--track); overflow: hidden; }
   .bar i { display: block; height: 100%; background: var(--muted); border-radius: 2px; }
   .foot .pct { white-space: nowrap; }

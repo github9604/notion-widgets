@@ -6,82 +6,96 @@
 <title>오늘의 제초</title>
 <!--
   제초 노동 위젯 (캐릭터 이미지는 사용자가 넣는 이미지를 움직이기만 합니다)
+  분위기: 치이카와 애니메이션의 제초 장면처럼 크림색 흙에 번진 연두 풀밭, 풀은 갈색 붓선 덤불,
+          뽑은 풀은 갈색 선 더미로 그 자리에 남음. 일하는 중엔 가끔 "풀… 풀……" 하고 중얼거림
   하루 흐름
     출근 전   노동 게시판 앞에서 오늘 일 확인 → "오늘은 제초!"
-    근무 중   근무 1시간 = 잡초 1포기. 시간이 갈수록 잡초가 들리고, 정각에 뽑혀서 자루로 날아감
-              손에 흙이 점점 묻음. 오늘의 '위험 풀'(보라색)은 뽑지 않고 지나감
+    근무 중   근무 1시간 = 잡초 1포기. 시간이 갈수록 잡초가 들리며 뿌리가 보이고, 정각에 뽑혀 자루로 날아감
+              흙이 점점 묻고, 당길 때 땀방울. 오늘의 '위험 풀'(보라색)은 뽑지 않고 지나감
     점심      쉬는 중
-    퇴근 후   자루를 저울에 올려 계량 → "삐- 삐-" 하고 오늘 뽑은 양 표시
+    퇴근 후   자루를 저울에 올려 계량 → "삐- 삐-" 와 무게가 번갈아 표시
     주말·휴일 쉬는 날
-  제초 검정: 지금까지 뽑은 잡초 수로 5급 → 1급 (이 브라우저에 저장)
+  제초 자격: 지금까지 뽑은 잡초 수로 5급 → 1급 (이 브라우저에 저장)
   캐릭터 누르기: 힘껏 당기기 / 「집중 25분」: 빨리 당기고 끝나면 쉬자고 말하기
 
   캐릭터 이미지: 이 파일 옆 character.png, 또는 주소 뒤 ?img=이미지주소 (투명 PNG 권장)
   근무 시간: ?start=9&end=18&lunch=12  (점심 없음: lunch=-1)
   확인용 시간 흉내: ?t=14:20&d=2026-12-18
+  글꼴: 주아(Jua, 둥근 손글씨) + 고운돋움(Gowun Dodum), Google Fonts
 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #ffffff; --border: #ececeb; --text: #37352f; --muted: #9b9a97; --hover: #f5f5f4;
-    --green: #34c47c; --blue: #2383e2;
-    --leaf: #5fae5a; --leaf2: #82c46c; --root: #b08d6a; --danger: #9b6bc9; --danger2: #b993dc;
-    --soil: #efe7da; --soil-line: #e2d6c3; --hole: #ddcfb9; --sky: #fafaf8;
-    --sack: #e6d3ae; --sack-line: #c9b28a; --wood: #c8a57a; --mud: #8a6a4a;
+    --hand: "Jua", "Gowun Dodum", "Apple SD Gothic Neo", sans-serif;
+    --soft: "Gowun Dodum", "Apple SD Gothic Neo", sans-serif;
+    --bg: #fffefa; --border: #ebe7dc; --text: #3d3a30; --muted: #9a958a; --hover: #f6f3ea;
+    --green: #4fa86a; --blue: #4d8fd6; --line: #3d3a30;
+    --card: #e4e1d6; --card-text: #4a4434; --card-line: #4a4434;
+    --sack: #efe2c4; --sack2: #d8c08c; --sack-line: #7d6a48; --wood: #c9a774; --wood2: #b48f5c; --mud: #8a6a4a;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #191919; --border: #2f2f2f; --text: #e6e6e4; --muted: #7d7c78; --hover: #252525;
-      --leaf: #4f9a4b; --leaf2: #6aa85a; --root: #8a6d52; --danger: #7f58a6; --danger2: #9a78bd;
-      --soil: #2e2a24; --soil-line: #3a342c; --hole: #241f1a; --sky: #1e1e1e;
-      --sack: #6b5d45; --sack-line: #84735a; --wood: #7d6448; --mud: #6b5038;
+      --bg: #1c1c1a; --border: #303029; --text: #ebe7da; --muted: #8a867a; --hover: #26261f; --line: #d9d3bd;
+      --card: #45433b; --card-text: #ebe6d2; --card-line: #9a9480;
+      --sack: #7a6a50; --sack2: #665739; --sack-line: #c7b48e; --wood: #7d6448; --wood2: #6a5238; --mud: #6b5038;
     }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: transparent; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
-         color: var(--text); padding: 4px; }
-  .card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px 12px; }
+  body { font-family: var(--soft); color: var(--text); padding: 4px; -webkit-font-smoothing: antialiased; }
+  .card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px 10px;
+          box-shadow: 0 1px 0 rgba(0,0,0,.02); }
   .head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .title { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; }
-  .badge { font-size: 10px; font-weight: 700; color: var(--green); border: 1px solid color-mix(in srgb, var(--green) 45%, transparent);
-           border-radius: 5px; padding: 1px 5px; cursor: default; }
-  .count { font-size: 12px; color: var(--green); font-weight: 700; white-space: nowrap; }
-  .count span { color: var(--muted); font-weight: 600; }
+  .title { display: flex; align-items: center; gap: 6px; font-family: var(--hand); font-size: 17px; font-weight: 400;
+           letter-spacing: -0.2px; white-space: nowrap; line-height: 1; }
+  .license { display: inline-flex; align-items: center; gap: 3px; font-family: var(--hand); font-size: 11px; font-weight: 400;
+             color: var(--card-text); background: var(--card); border: 1.2px solid var(--card-line); border-radius: 5px;
+             padding: 1px 6px 0 4px; line-height: 15px; transform: rotate(-2deg); cursor: default; }
+  .license svg { width: 12px; height: 10px; margin-top: -1px; }
+  .count { font-family: var(--hand); font-size: 15px; color: var(--green); font-weight: 400; white-space: nowrap; line-height: 1; }
+  .count span { color: var(--muted); font-size: 12px; }
 
-  .scene { position: relative; height: 118px; margin-top: 10px; border-radius: 8px; background: var(--sky); overflow: hidden; }
-  .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: var(--soil);
-            border-top: 2px solid var(--soil-line); z-index: 2; }
-  .area { position: absolute; left: 6px; bottom: 6px; z-index: 3; font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: .3px; }
+  .scene { position: relative; height: 120px; margin-top: 8px; border-radius: 10px; overflow: hidden; background: #f7efd8; }
+  .field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .area { position: absolute; transition: opacity .2s; left: 9px; top: 6px; z-index: 4; font-family: var(--hand); font-size: 11px;
+          color: #7a7356; background: color-mix(in srgb, var(--bg) 80%, transparent); border-radius: 6px; padding: 1px 5px 0; }
 
-  .weed { position: absolute; bottom: 12px; width: 20px; height: 40px; margin-left: -10px; z-index: 1;
-          transform-origin: 50% 70%; transition: transform .6s ease; }
-  .weed svg, .prop svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  .weed.current { animation: wob var(--dur, 1.2s) ease-in-out infinite; }
+  /* 잡초: 아래쪽을 잘라 뿌리를 숨겨 두고, 뽑힐수록 위로 올라오며 뿌리가 보임 */
+  .weed { position: absolute; width: 40px; height: 48px; margin-left: -20px; overflow: hidden; transform-origin: 50% 100%; }
+  .weed svg { position: absolute; left: 0; bottom: -14px; width: 40px; height: 48px; overflow: visible;
+              transform-origin: 50% 70%; transition: transform .6s ease; }
+  .weed.current svg { animation: wob var(--dur, 1.2s) ease-in-out infinite; }
   .weed.gone { display: none; }
-  .weed.pop { animation: fly .9s ease-in forwards; z-index: 5; }
-  .weed.danger { width: 16px; height: 32px; margin-left: -8px; bottom: 16px; z-index: 0; }
-  .hole { position: absolute; bottom: 20px; width: 14px; height: 5px; margin-left: -7px; border-radius: 50%;
-          background: var(--hole); z-index: 3; }
+  .weed.pop { overflow: visible; animation: fly .9s ease-in forwards; z-index: 7 !important; }
+  .weed.back { transform: scale(.8); }
+  .hole { position: absolute; width: 19px; height: 8px; margin-left: -9.5px; }
+  .hole svg { display: block; width: 100%; height: 100%; }
 
   .prop { position: absolute; z-index: 3; }
-  .scene.live .prop { transition: left .8s ease, transform .4s ease; }   /* 처음 그릴 땐 움직이지 않고 바로 자리 잡기 */
-  .scene.live .char { transition: left .8s ease; }
-  .sign { width: 40px; height: 46px; bottom: 20px; }
-  .sack { width: 30px; height: 34px; bottom: 16px; transform-origin: 50% 100%; }
-  .scale { width: 44px; height: 22px; bottom: 14px; }
-  .lcd { position: absolute; z-index: 4; bottom: 18px; width: 30px; margin-left: -15px; font: 700 8px/10px ui-monospace, Menlo, monospace;
+  .prop svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .scene.live .prop { transition: left .8s ease, transform .4s ease, bottom .4s ease; }   /* 처음 그릴 땐 움직이지 않고 바로 자리 잡기 */
+  .scene.live .char { transition: left .8s ease, bottom .6s ease; }
+  .sign { width: 44px; height: 50px; bottom: 12px; z-index: 6; }
+  .sack { width: 32px; height: 36px; bottom: 9px; transform-origin: 50% 100%; }
+  .scale { width: 46px; height: 24px; bottom: 6px; }
+  .lcd { position: absolute; z-index: 4; bottom: 11px; width: 30px; margin-left: -15px; font: 700 8px/10px ui-monospace, Menlo, monospace;
          color: #c6f5d6; background: #2e3b33; border-radius: 2px; text-align: center; }
   .lcd.blink { animation: blink .8s steps(1) infinite; }
 
-  .char { position: absolute; bottom: 14px; width: 60px; margin-left: -30px; z-index: 4; cursor: pointer;
+  .char { position: absolute; bottom: 12px; width: 60px; margin-left: -30px; z-index: 5; cursor: pointer;
           display: flex; flex-direction: column; align-items: center; }
   .body { position: relative; height: 60px; display: flex; align-items: flex-end; justify-content: center; transform-origin: 30% 100%; }
   .body img { max-height: 60px; max-width: 60px; object-fit: contain; display: block; }
   .ph { width: 44px; height: 52px; border: 1.5px dashed var(--muted); border-radius: 14px; color: var(--muted);
         font-size: 10px; display: flex; align-items: center; justify-content: center; background: var(--bg); }
   .mud { position: absolute; inset: 0; pointer-events: none; transition: opacity 1s; }
-  .mud i { position: absolute; border-radius: 50%; background: var(--mud); opacity: .75; }
-  .shadow { width: 40px; height: 5px; border-radius: 50%; background: rgba(0,0,0,.08); margin-top: -2px; }
+  .mud i { position: absolute; border-radius: 45% 55% 50% 50%; background: var(--mud); opacity: .65; }
+  .sweat { position: absolute; right: 6px; top: 4px; width: 7px; height: 9px; opacity: 0; pointer-events: none; }
+  .char.tugging .sweat { animation: drip calc(var(--dur, 1.2s) * 2) ease-in infinite; }
+  .shadow { width: 44px; height: 7px; border-radius: 50%; background: rgba(90,80,50,.16);
+            margin-top: -4px; }
 
   .body.tug   { animation: tug var(--dur, 1.2s) ease-in-out infinite; }
   .body.idle  { animation: bob 2.4s ease-in-out infinite; }
@@ -89,18 +103,21 @@
   .body.happy { animation: jump .9s cubic-bezier(.3,.7,.4,1) infinite; }
   .body.heave { animation: heave .5s ease-out 2; }
 
-  .bubble { position: absolute; bottom: 72px; left: 50%; transform: translateX(-50%) scale(.6); opacity: 0; z-index: 6;
-            background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 3px 8px;
-            font-size: 11px; font-weight: 600; white-space: nowrap; transition: .2s ease; pointer-events: none;
-            box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+  /* 손그림 말풍선 */
+  .bubble { position: absolute; bottom: 68px; left: 50%; transform: translateX(-50%) scale(.6); opacity: 0; z-index: 8;
+            background: #fffefa; color: #3d3a30; border: 1.3px solid #3d3a30; border-radius: 12px 14px 12px 13px;
+            padding: 1px 9px 0; font-family: var(--hand); font-size: 13px; font-weight: 400; line-height: 19px;
+            white-space: nowrap; transition: .2s ease; pointer-events: none; }
+  .bubble::after { content: ""; position: absolute; left: var(--tail, 50%); bottom: -5px; width: 8px; height: 8px; margin-left: -4px;
+                   background: #fffefa; border-right: 1.3px solid #3d3a30; border-bottom: 1.3px solid #3d3a30; transform: rotate(45deg); }
   .bubble.show { opacity: 1; transform: translateX(-50%) scale(1); }
 
-  .foot { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); }
-  .foot b { color: var(--text); font-weight: 600; }
-  button { font: inherit; font-size: 11px; font-weight: 600; color: var(--text); background: transparent;
-           border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; cursor: pointer; white-space: nowrap; }
+  .foot { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+  .foot b { color: var(--text); font-weight: 400; font-family: var(--hand); font-size: 13px; }
+  button { font-family: var(--hand); font-size: 12px; font-weight: 400; color: var(--text); background: var(--bg);
+           border: 1.2px solid var(--border); border-radius: 8px; padding: 1px 9px 0; line-height: 20px; cursor: pointer; white-space: nowrap; }
   button:hover { background: var(--hover); }
-  button.on { color: var(--blue); border-color: color-mix(in srgb, var(--blue) 40%, transparent); }
+  button.on { color: var(--blue); border-color: color-mix(in srgb, var(--blue) 45%, transparent); }
 
   @keyframes tug   { 0%,100% { transform: rotate(0) translateX(0); } 50% { transform: rotate(-9deg) translateX(-3px); } }
   @keyframes heave { 0% { transform: rotate(0); } 40% { transform: rotate(-17deg) translateX(-5px); } 100% { transform: rotate(0); } }
@@ -109,16 +126,31 @@
   @keyframes wob   { 0%,100% { rotate: 0deg; } 50% { rotate: -7deg; } }
   @keyframes fly   { 0% { opacity: 1; } 100% { transform: translate(var(--fx, 60px), -40px) rotate(260deg) scale(.6); opacity: 0; } }
   @keyframes blink { 0% { opacity: 1; } 50% { opacity: .25; } }
+  @keyframes drip  { 0%, 40% { opacity: 0; transform: translateY(0); } 55% { opacity: 1; } 100% { opacity: 0; transform: translateY(8px); } }
 </style>
 </head>
 <body>
+<!-- 공용 그림 재료: 손그림처럼 살짝 떨리는 선, 종이 결 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="sketch" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.1"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .3  0 0 0 0 .28  0 0 0 0 .2  0 0 0 .09 0"/>
+    </filter>
+  </defs>
+</svg>
+
 <div class="card">
   <div class="head">
-    <div class="title">오늘의 제초 <span class="badge" id="badge"></span></div>
+    <div class="title">오늘의 제초 <span class="license" id="license"></span></div>
     <div class="count" id="count"></div>
   </div>
   <div class="scene" id="scene">
-    <div class="ground"></div>
+    <svg class="field" id="field" preserveAspectRatio="none"></svg>
     <div class="area" id="area"></div>
     <div class="prop sign" id="sign"></div>
     <div class="prop scale" id="scale"></div>
@@ -127,6 +159,7 @@
     <div class="char" id="char">
       <div class="bubble" id="bubble"></div>
       <div class="body" id="body"><img id="img" alt=""><div class="mud" id="mud"></div></div>
+      <svg class="sweat" viewBox="0 0 7 9"><path d="M3.5 .5 C5 3 6.5 4.6 6.5 6 A3 3 0 0 1 .5 6 C.5 4.6 2 3 3.5 .5Z" fill="#cfeaf8" stroke="#5e95b5" stroke-width=".8"/></svg>
       <div class="shadow"></div>
     </div>
   </div>
@@ -151,13 +184,17 @@ const START = +(P.get("start") ?? 9), END = +(P.get("end") ?? 18), LUNCH = +(P.g
 const HOURS = [];                                   // 근무 시간(시작 시각) = 잡초
 for (let h = START; h < END; h++) if (h !== LUNCH) HOURS.push(h);
 const FOCUS_MIN = 25, FOCUS_KEY = "weeding-focus-end", LOG_KEY = "weeding-log";
-const LEVELS = [[960, "1급"], [480, "2급"], [160, "3급"], [40, "4급"], [0, "5급"]];   // 누적 포기 수 → 검정 급수
+const LEVELS = [[960, "1급"], [480, "2급"], [160, "3급"], [40, "4급"], [0, "5급"]];   // 누적 포기 수 → 자격 급수
+const FRONT = 8, BACK = 20;                         // 앞줄·뒷줄 잡초의 바닥 높이(px)
+const H = 120;                                      // 풀밭 높이
+const DARK = matchMedia("(prefers-color-scheme: dark)").matches;
 
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, "0");
 const key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const seed = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);       // 날짜마다 같은 값
 const simulated = P.has("t") || P.has("d");
+const rng = s => () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
 
 function now() {
   const d = new Date();
@@ -171,43 +208,154 @@ const img = $("img");
 img.onerror = () => img.replaceWith(Object.assign(document.createElement("div"), { className: "ph", textContent: "이미지" }));
 img.src = P.get("img") || "character.png";
 
-// 그림 (잡초·위험 풀·게시판·자루·저울은 직접 그린 일반 모양)
-const WEED = (a, b) => `<svg viewBox="0 0 24 44">
-  <path d="M12 30 C12 35 10 38 11 43 M12 32 C14 36 15 38 17 40 M12 33 C10 36 8 37 7 39" stroke="var(--root)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-  <path d="M12 31 C6 26 3 19 4 12 C8 16 11 22 12 31Z" fill="var(${a})"/>
-  <path d="M12 31 C18 26 21 19 20 11 C16 16 13 22 12 31Z" fill="var(${a})"/>
-  <path d="M12 31 C10 22 11 12 13 4 C15 12 14 22 12 31Z" fill="var(${b})"/></svg>`;
-$("sign").innerHTML = `<svg viewBox="0 0 40 46">
-  <rect x="18" y="20" width="4" height="26" fill="var(--wood)"/>
-  <rect x="2" y="2" width="36" height="22" rx="3" fill="var(--bg)" stroke="var(--wood)" stroke-width="2"/>
-  <text x="20" y="11" text-anchor="middle" font-size="6" fill="var(--muted)" font-family="sans-serif">오늘 노동</text>
-  <text x="20" y="20" text-anchor="middle" font-size="8" font-weight="700" fill="var(--text)" font-family="sans-serif">제초</text></svg>`;
-$("sack").innerHTML = `<svg viewBox="0 0 30 34">
-  <g id="sackLeaves"><path d="M11 9 C9 4 8 2 6 1 C9 2 11 4 12 8Z" fill="var(--leaf)"/><path d="M15 8 C15 3 16 1 17 0 C17 3 17 5 16 8Z" fill="var(--leaf2)"/>
-  <path d="M19 9 C21 5 23 3 25 3 C23 5 21 7 20 9Z" fill="var(--leaf)"/></g>
-  <path d="M8 10 C3 16 2 26 5 31 C10 34 20 34 25 31 C28 26 27 16 22 10Z" fill="var(--sack)" stroke="var(--sack-line)" stroke-width="1.2"/>
-  <path d="M9 10 C12 12 18 12 21 10" stroke="var(--sack-line)" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
-$("scale").innerHTML = `<svg viewBox="0 0 44 22">
-  <rect x="2" y="2" width="40" height="5" rx="2" fill="#9aa3a0"/><rect x="8" y="7" width="28" height="13" rx="2" fill="#b9c0bd"/></svg>`;
+/* ───────── 그림 ─────────
+   참고: 치이카와 애니 제초 장면. 크림색 흙 위에 가장자리가 부드럽게 번진 연두 풀밭,
+   풀잎은 안이 연두, 테두리만 갈색 선인 잎 몇 장이 부채처럼 휘어 퍼진 덤불. 뽑은 풀은 갈색 선 더미 */
+const INK = DARK ? "#d8cdb8" : "#3b2c24";               // 소품 선
+const GRASS = DARK ? "#c9a58c" : "#6e3d2c";             // 풀 붓선 (적갈색)
+const DANGER_INK = DARK ? "#c7a3e6" : "#7d4fa8";        // 위험 풀은 보라 붓선
+const DRY = DARK ? "#b39878" : "#a7785a";               // 뽑아서 마른 풀
+const BLADE = DARK ? "#567a45" : "#d9efc2";             // 풀잎 안쪽 연두 (선만 갈색)
+const DANGER_FILL = DARK ? "#5e4a78" : "#eadcf6";
+
+// 붓선 한 가닥: 밑동은 두껍고 끝은 가늘게. 바깥 가닥일수록 바깥으로 말림
+function blade(x, y, len, deg, curl, w, color, fill, line = .5) {
+  const a = deg * Math.PI / 180, c = a + curl * Math.PI / 180;
+  const mx = x + Math.sin(a) * len * .55, my = y - Math.cos(a) * len * .55;   // 중간 조절점
+  const tx = x + Math.sin(c) * len, ty = y - Math.cos(c) * len;               // 끝
+  const nx = Math.cos(a) * w, ny = Math.sin(a) * w;
+  const f = v => v.toFixed(2);
+  return `<path d="M${f(x - nx)} ${f(y - ny)} Q${f(mx - nx * .55)} ${f(my - ny * .55)} ${f(tx)} ${f(ty)} Q${f(mx + nx * .55)} ${f(my + ny * .55)} ${f(x + nx)} ${f(y + ny)}Z" fill="${fill}" stroke="${color}" stroke-width="${line}" stroke-linejoin="round"/>`;
+}
+// 풀 덤불: 가운데는 곧게, 바깥은 휘어지게 n가닥
+function tuft(x, y, size, color, r, n = 5, fill = BLADE) {
+  const line = Math.max(.55, size * .055);
+  let s = "";
+  for (let i = 0; i < n; i++) {
+    const t = n === 1 ? 0 : i / (n - 1) * 2 - 1;                   // -1 ~ 1
+    const deg = t * 52 + (r() - .5) * 12, curl = t * (28 + r() * 22);
+    const len = size * (1 - Math.abs(t) * .32) * (.85 + r() * .3);
+    s += blade(x + t * size * .22, y, len, deg, curl, size * .085 + .45, color, fill, line);
+  }
+  return s;
+}
+
+// 뽑을 잡초: viewBox 40×48, 밑동 (20, 34). 그 아래는 뿌리라서 평소엔 땅속(잘려서 안 보임)
+const BX = 20, BY = 34;
+const ROOT = `<g stroke="${GRASS}" stroke-width=".7" fill="none" stroke-linecap="round" opacity=".7">
+    <path d="M20 34 C20 38 18.8 41 19.6 45.5"/><path d="M20.2 35.5 C22 38 23.2 40 25 41.6"/><path d="M19.8 36 C18.2 38.2 16.4 39.4 15 41"/></g>
+  <ellipse cx="20" cy="34.6" rx="5.5" ry="1.8" fill="#c8ac80" opacity=".8"/>`;
+function weedSVG(color, seedN, fill = BLADE) {
+  const r = rng(seedN * 7919 + 17);
+  const shadow = `<ellipse cx="${BX}" cy="${BY}" rx="8" ry="1.8" fill="#6a7a4a" opacity=".16"/>`;
+  return ROOT + shadow + tuft(BX - 2, BY, 10.5 + r() * 2, color, r, 5, fill) + tuft(BX + 3, BY + .5, 9 + r() * 2, color, r, 4, fill);
+}
+
+// 뽑아서 땅에 눕혀 둔 풀 더미 (갈색 선이 엉킨 모양)
+function pileSVG(seedN) {
+  const r = rng(seedN * 131 + 7); let s = "";
+  for (let i = 0; i < 13; i++) {
+    const y = 3.5 + r() * 5.5, x0 = 1.5 + r() * 9, x1 = x0 + 9 + r() * 9, bend = (r() < .5 ? -1 : 1) * (1 + r() * 2.5);
+    s += `<path d="M${x0.toFixed(1)} ${y.toFixed(1)} Q${((x0 + x1) / 2).toFixed(1)} ${(y + bend).toFixed(1)} ${Math.min(25, x1).toFixed(1)} ${(y + (r() - .5) * 3).toFixed(1)}"
+      stroke="${i % 3 ? DRY : GRASS}" stroke-width="${(.45 + r() * .3).toFixed(2)}" stroke-linecap="round" fill="none"/>`;
+  }
+  return `<svg viewBox="0 0 26 11"><ellipse cx="13" cy="8.6" rx="11" ry="2" fill="#6a7a4a" opacity=".14"/>${s}</svg>`;
+}
+
+// 바닥: 크림색 흙 + 가장자리가 번진 연두 풀밭 + 갈색 붓선 덤불 + 흙 위의 짧은 '≡' 자국
+function blob(cx, cy, rx, ry, r) {
+  const n = 9, pts = [];
+  for (let i = 0; i < n; i++) {
+    const t = i / n * Math.PI * 2, j = .7 + r() * .45;
+    pts.push([cx + Math.cos(t) * rx * j, cy + Math.sin(t) * ry * j]);
+  }
+  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], f = p => p.map(v => v.toFixed(1)).join(" ");
+  let d = "M" + f(mid(pts[n - 1], pts[0]));
+  for (let i = 0; i < n; i++) d += ` Q${f(pts[i])} ${f(mid(pts[i], pts[(i + 1) % n]))}`;
+  return d + "Z";
+}
+function drawField(W) {
+  const r = rng(20261216);
+  const c = DARK
+    ? { ground: "#302c24", green: "#3d5233", green2: "#46603a", dash: "#5c5546", tuft: "#a98a73" }
+    : { ground: "#f7efd8", green: "#cfe8b2", green2: "#c2e1a2", dash: "#c9b791", tuft: GRASS };
+  let s = `<defs><filter id="bleed" x="-20%" y="-30%" width="140%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="10" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="2.4"/></filter></defs>
+    <rect width="${W}" height="${H}" fill="${c.ground}"/>`;
+  // 연두 풀밭: 크게 몇 덩어리, 가장자리 번짐
+  let g = "";
+  for (let i = 0; i < 7; i++) g += `<path d="${blob(r() * W, 10 + r() * (H - 10), 40 + r() * 45, 14 + r() * 14, r)}" fill="${i % 2 ? c.green : c.green2}"/>`;
+  g += `<path d="${blob(W * .5, H - 6, W * .55, 22, r)}" fill="${c.green}"/>`;   // 아래쪽(잡초 줄)은 풀밭
+  s += `<g filter="url(#bleed)">${g}</g>`;
+  // 흙 위 짧은 가로 자국
+  for (let i = 0; i < 8; i++) {
+    const x = r() * W, y = 8 + r() * (H - 14), w = 4 + r() * 3;
+    s += `<path d="M${x} ${y} h${w} M${x + 1} ${y + 2} h${w - 1.5}" stroke="${c.dash}" stroke-width=".7" stroke-linecap="round"/>`;
+  }
+  // 갈색 붓선 덤불: 멀수록 작게, 띄엄띄엄
+  const rows = 4;
+  for (let row = 0; row < rows; row++) {
+    const y = 18 + row * ((H - 24) / rows) + r() * 6, k = .62 + row / rows * .5;
+    const n = Math.round(W / (64 - row * 5));
+    for (let i = 0; i < n; i++) {
+      const x = (i + .15 + r() * .7) * (W / n);
+      s += tuft(x, y + (r() - .5) * 8, 11 * k * (.85 + r() * .35), c.tuft, r, 4 + Math.floor(r() * 2));
+    }
+  }
+  const f = $("field");
+  f.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  f.innerHTML = s;
+}
+
+// 제초 자격증: 회색 카드에 왕관 표시
+$("license").innerHTML = `<svg viewBox="0 0 12 10"><path d="M1.5 8.2 L1 2.6 L3.8 5 L6 1.4 L8.2 5 L11 2.6 L10.5 8.2Z" fill="#e8c95a" stroke="var(--card-text)" stroke-width=".9" stroke-linejoin="round"/></svg><span id="grade"></span>`;
+// 출근 전 게시판: 다리 둘 달린 흰 세움 간판
+$("sign").innerHTML = `<svg viewBox="0 0 44 50"><g stroke="${INK}" stroke-width=".8" stroke-linejoin="round">
+  <path d="M9 40 L8.5 49 M35 40 L35.5 49" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M5 2.5 C16 1.8 28 1.8 39 2.5 C39.6 14 39.6 28 39 41 C28 41.6 16 41.6 5 41 C4.4 28 4.4 14 5 2.5Z" fill="#fffdf6"/></g>
+  <text x="22" y="17" text-anchor="middle" font-size="11" fill="#3d3a30" font-family="Jua, sans-serif">제초</text>
+  <text x="22" y="31" text-anchor="middle" font-size="8.5" fill="#3d3a30" font-family="Jua, sans-serif">노동</text></svg>`;
+// 풀 담는 자루: 삼베 자루 위로 뽑은 풀이 소복이
+$("sack").innerHTML = `<svg viewBox="0 0 32 36">
+  <g id="sackLeaves">${tuft(11, 12.5, 8, GRASS, rng(3), 4)}${tuft(17, 12.5, 10, GRASS, rng(4), 5)}${tuft(22, 12.5, 7.5, GRASS, rng(5), 4)}</g>
+  <g stroke="${INK}" stroke-width=".8" stroke-linejoin="round">
+    <path d="M7 12 C2.5 18 2 28 5 33 C11 36 21 36 27 33 C30 28 29.5 18 25 12 C20 13.6 12 13.6 7 12Z" fill="var(--sack)"/>
+    <path d="M7 12 C12 14.4 20 14.4 25 12" fill="none" stroke-width="1.3"/></g>
+  <g stroke="${INK}" stroke-width=".5" opacity=".35" stroke-linecap="round">
+    <path d="M8 19 L9.5 20 M13 22 L14.5 23 M19 19.5 L20.5 20.5 M23 24 L24.5 25 M10 28 L11.5 29 M17 29 L18.5 30 M21 16.5 L22.5 17.5"/></g>
+  <path d="M23.5 18 C25.5 22 25.8 26.5 24.8 30" stroke="${INK}" stroke-width=".6" fill="none" opacity=".4" stroke-linecap="round"/></svg>`;
+// 계량 저울
+$("scale").innerHTML = `<svg viewBox="0 0 46 24"><g stroke="${INK}" stroke-width=".8" stroke-linejoin="round">
+  <rect x="2" y="2" width="42" height="5" rx="2.5" fill="#d9dcd6"/><rect x="8" y="7" width="30" height="15" rx="3" fill="#eceee8"/></g></svg>`;
 
 const scene = $("scene"), char = $("char"), body = $("body");
-const weeds = HOURS.map(() => {
-  const w = Object.assign(document.createElement("div"), { className: "weed", innerHTML: WEED("--leaf", "--leaf2") });
-  const h = Object.assign(document.createElement("div"), { className: "hole" });
+const weeds = HOURS.map((_, i) => {
+    const w = Object.assign(document.createElement("div"), { className: "weed" + (i % 2 ? " back" : ""),
+    innerHTML: `<svg viewBox="0 0 40 48">${weedSVG(GRASS, i + 1)}</svg>` });
+  const h = Object.assign(document.createElement("div"), { className: "hole", innerHTML: pileSVG(i + 1) });
+  const b = i % 2 ? BACK : FRONT;
+  w.style.bottom = b + "px"; w.style.zIndex = i % 2 ? 2 : 4;
+  h.style.bottom = (b - 4) + "px"; h.style.zIndex = 1;
   scene.append(w, h);
-  return { w, h };
+  return { w, h, b };
 });
-const danger = Object.assign(document.createElement("div"), { className: "weed danger", innerHTML: WEED("--danger", "--danger2"),
-                                                              title: "위험 풀: 뽑으면 안 되는 풀" });
+const danger = Object.assign(document.createElement("div"), { className: "weed back",
+  innerHTML: `<svg viewBox="0 0 40 48">${weedSVG(DANGER_INK, 99, DANGER_FILL)}</svg>`,
+  title: "위험 풀: 뽑으면 안 되는 풀" });
+danger.style.bottom = (BACK + 6) + "px"; danger.style.zIndex = 1;
 scene.appendChild(danger);
 
 // 흙 묻은 자국 (위치는 고정, 진하기만 바뀜)
 $("mud").innerHTML = [[14, 46, 5], [36, 50, 4], [24, 54, 6], [42, 40, 3], [10, 36, 3], [30, 44, 3]]
-  .map(([x, y, r]) => `<i style="left:${x}px;top:${y}px;width:${r}px;height:${r}px"></i>`).join("");
+  .map(([x, y, r]) => `<i style="left:${x}px;top:${y}px;width:${r}px;height:${r * .8}px"></i>`).join("");
 
 const L = 50, R = 52;                                  // 왼쪽 캐릭터 자리, 오른쪽 자루·저울 자리
+let lastW = 0;
 function layout() {
   const W = scene.clientWidth;
+  if (W !== lastW) { drawField(W); lastW = W; }
   const step = HOURS.length > 1 ? (W - L - R) / (HOURS.length - 1) : 0;
   weeds.forEach(({ w, h }, i) => { const x = L + step * i; w.style.left = h.style.left = x + "px"; w.style.setProperty("--fx", (W - 26 - x) + "px"); });
   return { W, step };
@@ -224,7 +372,7 @@ function say(text, ms) {
 function hush() { clearTimeout(bubbleTimer); tempUntil = 0; $("bubble").classList.remove("show"); }
 const focusLeft = () => Math.max(0, (+localStorage.getItem(FOCUS_KEY) || 0) - Date.now());
 
-function level(today, pulledToday) {                   // 날짜별 뽑은 수를 모아서 검정 급수 계산
+function level(today, pulledToday) {                   // 날짜별 뽑은 수를 모아서 자격 급수 계산
   const log = JSON.parse(localStorage.getItem(LOG_KEY) || "{}");
   log[today] = Math.max(log[today] || 0, pulledToday);
   if (!simulated) localStorage.setItem(LOG_KEY, JSON.stringify(log));   // 흉내 낸 시간은 저장하지 않음
@@ -265,7 +413,8 @@ function render() {
 
   weeds.forEach(({ w, h }, i) => {
     const isPulled = i < pulled;
-    w.classList.toggle("current", i === pulled && state === "work");
+    const cur = i === pulled && state === "work";
+    w.classList.toggle("current", cur);
     h.style.display = isPulled ? "" : "none";
     if (isPulled) {
       if (lastPulled !== null && i >= lastPulled && !popped.has(i)) {        // 보고 있을 때 뽑히면 자루로 날아감
@@ -275,7 +424,7 @@ function render() {
       } else if (!w.classList.contains("pop")) w.classList.add("gone");
     } else {
       w.classList.remove("gone", "pop"); popped.delete(i);
-      w.style.transform = i === pulled && state === "work" ? `translateY(${-progress * 12}px)` : "";
+      w.firstElementChild.style.transform = cur ? `translateY(${-progress * 12}px)` : "";
     }
   });
   lastPulled = pulled;
@@ -284,31 +433,37 @@ function render() {
   const done = state === "done";
   const sign = $("sign"), sack = $("sack"), scale = $("scale"), lcd = $("lcd");
   sign.style.display = state === "before" ? "" : "none";
-  sign.style.left = "66px";
+  sign.style.left = "68px";
   scale.style.display = done ? "" : "none";
-  scale.style.left = (W - 50) + "px";
+  scale.style.left = (W - 52) + "px";
   sack.style.display = off || state === "before" ? "none" : "";
-  sack.style.left = (W - (done ? 43 : 36)) + "px";
-  sack.style.bottom = done ? "34px" : "16px";
+  sack.style.left = (W - (done ? 45 : 38)) + "px";
+  sack.style.bottom = done ? "27px" : "9px";
   sack.style.transform = `scale(${0.55 + 0.45 * pulled / total})`;
   $("sackLeaves").style.display = pulled ? "" : "none";
   lcd.style.display = done ? "" : "none";
-  lcd.style.left = (W - 28) + "px";
+  lcd.style.left = (W - 29) + "px";
   lcd.textContent = Math.floor(Date.now() / 2000) % 2 ? "삐-삐-" : `${(pulled * 0.35).toFixed(1)}kg`;
   lcd.classList.toggle("blink", done);
 
-  // 캐릭터 위치와 동작
+  // 캐릭터 위치와 동작: 다음 잡초 옆에 쪼그려 앉아 당기기 (뒷줄 잡초면 조금 위로)
   const target = Math.min(pulled, total - 1);
-  const x = done ? W - 84 : state === "before" ? 32 : L + step * target - 22;
-  char.style.left = Math.min(W - 36, Math.max(30, x)) + "px";
+  const x = done ? W - 86 : state === "before" ? 32 : L + step * target - 22;
+  const cx = Math.min(W - 36, Math.max(30, x));
+  char.style.left = cx + "px";
+  char.style.bottom = (state === "work" || state === "lunch" ? weeds[target].b + 2 : 10) + "px";
+  const shift = cx < 60 ? 22 : cx > W - 60 ? -22 : 0;   // 말풍선이 가장자리에서 잘리지 않게
+  $("bubble").style.left = `calc(50% + ${shift}px)`;
+  $("bubble").style.setProperty("--tail", `calc(50% - ${shift}px)`);
   if (!body.classList.contains("heave")) {
     body.className = "body " + ({ work: "tug", lunch: "rest", done: "happy", before: "idle", off: "rest" })[state];
   }
+  char.classList.toggle("tugging", state === "work");
   $("mud").style.opacity = off || state === "before" ? 0 : Math.min(1, (pulled + progress) / total);
 
   const lv = level(today, pulled);
-  $("badge").textContent = `검정 ${lv.name}`;
-  $("badge").title = lv.nextName ? `지금까지 ${lv.total}포기 · ${lv.nextName}까지 ${lv.toNext}포기` : `지금까지 ${lv.total}포기 · 최고 급수`;
+  $("grade").textContent = `제초 ${lv.name}`;
+  $("license").title = lv.nextName ? `제초 자격 · 지금까지 ${lv.total}포기 · ${lv.nextName}까지 ${lv.toNext}포기` : `제초 자격 · 지금까지 ${lv.total}포기 · 최고 급수`;
   $("count").innerHTML = `${pulled}/${total} <span>뽑음</span>`;
 
   const left = END * 60 - mins, lh = Math.floor(left / 60), lm = Math.floor(left % 60);
@@ -336,8 +491,11 @@ function render() {
     else if (state === "work" && d.getDay() === 5 && d.getHours() >= 16) say("금요일 회고!");
     else if (nearDanger) say("위험 풀은 패스!");
     else if (state === "off") say("쉬는 날");
+    else if (state === "work" && !focusing && Math.floor(Date.now() / 5000) % 3 === 0) say("풀… 풀……");
     else if (!focusing) hush();
   }
+  // 말풍선이 왼쪽 위에 뜨면 구역 표시는 잠깐 숨기기
+  $("area").style.opacity = cx < 140 && $("bubble").classList.contains("show") ? 0 : 1;
 }
 
 char.addEventListener("click", () => {                 // 누르면 힘껏 당기기
@@ -360,6 +518,7 @@ $("focus").addEventListener("click", () => {
 
 armFocusDone();
 render();
+document.fonts && document.fonts.ready.then(render);   // 글꼴이 늦게 와도 다시 그리기
 setTimeout(() => scene.classList.add("live"), 1500);
 setInterval(render, 1000);
 addEventListener("resize", render);
