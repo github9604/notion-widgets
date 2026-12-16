@@ -11,57 +11,45 @@
   하루 흐름
     출근 전   노동 게시판 앞에서 오늘 일 확인 → "오늘은 제초!"
     근무 중   근무 1시간 = 잡초 1포기. 시간이 갈수록 잡초가 들리며 뿌리가 보이고, 정각에 뽑혀 자루로 날아감
-              흙이 점점 묻고, 당길 때 땀방울. 오늘의 '위험 풀'(보라색)은 뽑지 않고 지나감
+              흙이 점점 묻고, 당길 때 땀방울
     점심      쉬는 중
     퇴근 후   자루를 저울에 올려 계량 → "삐- 삐-" 와 무게가 번갈아 표시
     주말·휴일 쉬는 날
-  제초 자격: 지금까지 뽑은 잡초 수로 5급 → 1급 (이 브라우저에 저장)
-  캐릭터 누르기: 힘껏 당기기 / 「집중 25분」: 빨리 당기고 끝나면 쉬자고 말하기
+  캐릭터 누르기: 힘껏 당기며 한마디 / 「집중 25분」: 25분 타이머. 그동안 빨리 당기고 끝나면 쉬자고 말하기
 
   캐릭터 이미지: 이 파일 옆 character.png, 또는 주소 뒤 ?img=이미지주소 (투명 PNG 권장)
-  근무 시간: ?start=9&end=18&lunch=12  (점심 없음: lunch=-1)
+  근무 시간: 카드에 마우스를 올리면 나오는 ••• 에서 출근·퇴근·점심을 고름 (이 브라우저에 저장)
+            주소로 정할 수도 있음: ?start=9&end=18&lunch=12  (8.5 = 8시 30분, 점심 없음: lunch=-1)
   확인용 시간 흉내: ?t=14:20&d=2026-12-18
-  글꼴: 주아(Jua, 둥근 손글씨) + 고운돋움(Gowun Dodum), Google Fonts
+  글꼴: 노션 기본 글꼴과 같은 시스템 글꼴 (맥: Apple SD Gothic Neo)
 -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
   :root {
-    --hand: "Jua", "Gowun Dodum", "Apple SD Gothic Neo", sans-serif;
-    --soft: "Gowun Dodum", "Apple SD Gothic Neo", sans-serif;
-    --bg: #fffefa; --border: #ebe7dc; --text: #3d3a30; --muted: #9a958a; --hover: #f6f3ea;
-    --green: #4fa86a; --blue: #4d8fd6; --line: #3d3a30;
-    --card: #e4e1d6; --card-text: #4a4434; --card-line: #4a4434;
+    --hand: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;   /* 노션 기본 글꼴과 같게 */
+    --soft: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    --bg: #ffffff; --border: #e9e9e7; --text: #37352f; --muted: #9b9a97; --hover: #f1f1ef;
+    --green: #448361; --blue: #2383e2; --line: #3d3a30;
     --sack: #efe2c4; --sack2: #d8c08c; --sack-line: #7d6a48; --wood: #c9a774; --wood2: #b48f5c; --mud: #8a6a4a;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #1c1c1a; --border: #303029; --text: #ebe7da; --muted: #8a867a; --hover: #26261f; --line: #d9d3bd;
-      --card: #45433b; --card-text: #ebe6d2; --card-line: #9a9480;
+      --bg: #191919; --border: #2f2f2f; --text: #d4d4d4; --muted: #7f7f7f; --hover: #252525; --line: #d9d3bd; --green: #5fb383;
       --sack: #7a6a50; --sack2: #665739; --sack-line: #c7b48e; --wood: #7d6448; --wood2: #6a5238; --mud: #6b5038;
     }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: transparent; }
   body { font-family: var(--soft); color: var(--text); padding: 4px; -webkit-font-smoothing: antialiased; }
-  .card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px 10px;
+  .card { position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px 10px;
           box-shadow: 0 1px 0 rgba(0,0,0,.02); }
   .head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .title { display: flex; align-items: center; gap: 6px; font-family: var(--hand); font-size: 17px; font-weight: 400;
+  .title { display: flex; align-items: center; gap: 6px; font-family: var(--hand); font-size: 14px; font-weight: 600;
            letter-spacing: -0.2px; white-space: nowrap; line-height: 1; }
-  .license { display: inline-flex; align-items: center; gap: 3px; font-family: var(--hand); font-size: 11px; font-weight: 400;
-             color: var(--card-text); background: var(--card); border: 1.2px solid var(--card-line); border-radius: 5px;
-             padding: 1px 6px 0 4px; line-height: 15px; transform: rotate(-2deg); cursor: default; }
-  .license svg { width: 12px; height: 10px; margin-top: -1px; }
-  .count { font-family: var(--hand); font-size: 15px; color: var(--green); font-weight: 400; white-space: nowrap; line-height: 1; }
-  .count span { color: var(--muted); font-size: 12px; }
+  .count { font-family: var(--hand); font-size: 13px; color: var(--green); font-weight: 600; white-space: nowrap; line-height: 1; }
+  .count span { color: var(--muted); font-size: 12px; font-weight: 400; }
 
-  .scene { position: relative; height: 120px; margin-top: 8px; border-radius: 10px; overflow: hidden; background: #f7efd8; }
+  .scene { position: relative; height: 120px; margin-top: 8px; border-radius: 6px; overflow: hidden; background: #f7efd8; }
   .field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
-  .area { position: absolute; transition: opacity .2s; left: 9px; top: 6px; z-index: 4; font-family: var(--hand); font-size: 11px;
-          color: #7a7356; background: color-mix(in srgb, var(--bg) 80%, transparent); border-radius: 6px; padding: 1px 5px 0; }
-
   /* 잡초: 아래쪽을 잘라 뿌리를 숨겨 두고, 뽑힐수록 위로 올라오며 뿌리가 보임 */
   .weed { position: absolute; width: 40px; height: 48px; margin-left: -20px; overflow: hidden; transform-origin: 50% 100%; }
   .weed svg { position: absolute; left: 0; bottom: -14px; width: 40px; height: 48px; overflow: visible;
@@ -106,17 +94,31 @@
   /* 손그림 말풍선 */
   .bubble { position: absolute; bottom: 68px; left: 50%; transform: translateX(-50%) scale(.6); opacity: 0; z-index: 8;
             background: #fffefa; color: #3d3a30; border: 1.3px solid #3d3a30; border-radius: 12px 14px 12px 13px;
-            padding: 1px 9px 0; font-family: var(--hand); font-size: 13px; font-weight: 400; line-height: 19px;
+            padding: 0 9px; font-family: var(--hand); font-size: 12px; font-weight: 600; line-height: 20px;
             white-space: nowrap; transition: .2s ease; pointer-events: none; }
   .bubble::after { content: ""; position: absolute; left: var(--tail, 50%); bottom: -5px; width: 8px; height: 8px; margin-left: -4px;
                    background: #fffefa; border-right: 1.3px solid #3d3a30; border-bottom: 1.3px solid #3d3a30; transform: rotate(45deg); }
   .bubble.show { opacity: 1; transform: translateX(-50%) scale(1); }
 
   .foot { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
-  .foot b { color: var(--text); font-weight: 400; font-family: var(--hand); font-size: 13px; }
-  button { font-family: var(--hand); font-size: 12px; font-weight: 400; color: var(--text); background: var(--bg);
+  .foot b { color: var(--text); font-weight: 600; }
+  button { font-family: var(--hand); font-size: 12px; font-weight: 500; color: var(--text); background: var(--bg);
            border: 1.2px solid var(--border); border-radius: 8px; padding: 1px 9px 0; line-height: 20px; cursor: pointer; white-space: nowrap; }
   button:hover { background: var(--hover); }
+  .right { display: flex; align-items: center; gap: 2px; }
+  .more { width: 22px; height: 20px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: var(--muted);
+          font: 14px/20px -apple-system, sans-serif; letter-spacing: -1px; opacity: 0; transition: opacity .15s; }
+  .card:hover .more, .more.open { opacity: 1; }
+  .menu { position: absolute; top: 32px; right: 8px; z-index: 20; width: min(196px, calc(100% - 16px));
+          background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 7px 9px 6px;
+          box-shadow: 0 8px 24px rgba(0,0,0,.12); display: none; font-size: 12px; }
+  .menu.open { display: block; }
+  .menu-title { font-family: var(--hand); font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 6px; }
+  .grid2 label { display: flex; flex-direction: column; gap: 1px; font-size: 10.5px; color: var(--muted); }
+  .menu select { font: inherit; font-size: 11.5px; color: var(--text); background: var(--hover); border: 0; border-radius: 5px;
+                 padding: 2px 4px; cursor: pointer; width: 100%; }
+  .menu-note { margin-top: 5px; padding-top: 4px; border-top: 1px solid var(--border); font-size: 10px; color: var(--muted); white-space: nowrap; }
   button.on { color: var(--blue); border-color: color-mix(in srgb, var(--blue) 45%, transparent); }
 
   @keyframes tug   { 0%,100% { transform: rotate(0) translateX(0); } 50% { transform: rotate(-9deg) translateX(-3px); } }
@@ -146,12 +148,20 @@
 
 <div class="card">
   <div class="head">
-    <div class="title">오늘의 제초 <span class="license" id="license"></span></div>
-    <div class="count" id="count"></div>
+    <div class="title">오늘의 제초</div>
+    <div class="right"><div class="count" id="count"></div><button class="more" id="more" type="button" title="근무 시간 설정">•••</button></div>
+  </div>
+  <div class="menu" id="menu">
+    <div class="menu-title">근무 시간</div>
+    <div class="grid2">
+      <label><span>출근</span><select id="setStart"></select></label>
+      <label><span>퇴근</span><select id="setEnd"></select></label>
+      <label><span>점심</span><select id="setLunch"></select></label>
+    </div>
+    <div class="menu-note">1시간 = 잡초 한 포기 · 이 브라우저에 저장</div>
   </div>
   <div class="scene" id="scene">
     <svg class="field" id="field" preserveAspectRatio="none"></svg>
-    <div class="area" id="area"></div>
     <div class="prop sign" id="sign"></div>
     <div class="prop scale" id="scale"></div>
     <div class="lcd" id="lcd"></div>
@@ -180,11 +190,22 @@ const HOLIDAYS = new Set([
 ]);
 
 const P = new URLSearchParams(location.search);
-const START = +(P.get("start") ?? 9), END = +(P.get("end") ?? 18), LUNCH = +(P.get("lunch") ?? 12);
-const HOURS = [];                                   // 근무 시간(시작 시각) = 잡초
-for (let h = START; h < END; h++) if (h !== LUNCH) HOURS.push(h);
-const FOCUS_MIN = 25, FOCUS_KEY = "weeding-focus-end", LOG_KEY = "weeding-log";
-const LEVELS = [[960, "1급"], [480, "2급"], [160, "3급"], [40, "4급"], [0, "5급"]];   // 누적 포기 수 → 자격 급수
+// 근무 시간: ••• 메뉴에서 고르면 이 브라우저에 저장. 주소의 ?start=9&end=18&lunch=12 (8.5 = 8시 30분, lunch=-1 = 점심 없음)가 있으면 그게 우선
+const HOURS_KEY = "weeding-hours";
+const saved = JSON.parse(localStorage.getItem(HOURS_KEY) || "{}");
+const pick = (k, def) => P.has(k) ? +P.get(k) : (saved[k] ?? def);
+const START = Math.round(pick("start", 9) * 60), END = Math.round(pick("end", 18) * 60);
+const LUNCH = pick("lunch", 12) < 0 ? -1 : Math.round(pick("lunch", 12) * 60), LUNCH_END = LUNCH + 60;   // 분 단위, 점심은 1시간
+const inLunch = m => LUNCH >= 0 && m >= LUNCH && m < LUNCH_END;
+const SLOTS = [];                                   // 잡초 한 포기 = 근무 1시간 (점심 앞뒤로 남는 시간은 짧은 한 포기)
+for (let t = START; t < END;) {
+  if (inLunch(t)) { t = LUNCH_END; continue; }
+  const e = Math.min(t + 60, END, LUNCH >= 0 && t < LUNCH ? LUNCH : Infinity);
+  SLOTS.push([t, e]); t = e;
+}
+const HOURS = SLOTS;
+const hm = m => `${Math.floor(m / 60)}시${m % 60 ? " " + (m % 60) + "분" : ""}`;
+const FOCUS_MIN = 25, FOCUS_KEY = "weeding-focus-end";
 const FRONT = 8, BACK = 20;                         // 앞줄·뒷줄 잡초의 바닥 높이(px)
 const H = 120;                                      // 풀밭 높이
 const DARK = matchMedia("(prefers-color-scheme: dark)").matches;
@@ -213,10 +234,8 @@ img.src = P.get("img") || "character.png";
    풀잎은 안이 연두, 테두리만 갈색 선인 잎 몇 장이 부채처럼 휘어 퍼진 덤불. 뽑은 풀은 갈색 선 더미 */
 const INK = DARK ? "#d8cdb8" : "#3b2c24";               // 소품 선
 const GRASS = DARK ? "#c9a58c" : "#6e3d2c";             // 풀 붓선 (적갈색)
-const DANGER_INK = DARK ? "#c7a3e6" : "#7d4fa8";        // 위험 풀은 보라 붓선
 const DRY = DARK ? "#b39878" : "#a7785a";               // 뽑아서 마른 풀
 const BLADE = DARK ? "#567a45" : "#d9efc2";             // 풀잎 안쪽 연두 (선만 갈색)
-const DANGER_FILL = DARK ? "#5e4a78" : "#eadcf6";
 
 // 붓선 한 가닥: 밑동은 두껍고 끝은 가늘게. 바깥 가닥일수록 바깥으로 말림
 function blade(x, y, len, deg, curl, w, color, fill, line = .5) {
@@ -309,14 +328,12 @@ function drawField(W) {
   f.innerHTML = s;
 }
 
-// 제초 자격증: 회색 카드에 왕관 표시
-$("license").innerHTML = `<svg viewBox="0 0 12 10"><path d="M1.5 8.2 L1 2.6 L3.8 5 L6 1.4 L8.2 5 L11 2.6 L10.5 8.2Z" fill="#e8c95a" stroke="var(--card-text)" stroke-width=".9" stroke-linejoin="round"/></svg><span id="grade"></span>`;
 // 출근 전 게시판: 다리 둘 달린 흰 세움 간판
 $("sign").innerHTML = `<svg viewBox="0 0 44 50"><g stroke="${INK}" stroke-width=".8" stroke-linejoin="round">
   <path d="M9 40 L8.5 49 M35 40 L35.5 49" stroke-width="1.6" stroke-linecap="round"/>
   <path d="M5 2.5 C16 1.8 28 1.8 39 2.5 C39.6 14 39.6 28 39 41 C28 41.6 16 41.6 5 41 C4.4 28 4.4 14 5 2.5Z" fill="#fffdf6"/></g>
-  <text x="22" y="17" text-anchor="middle" font-size="11" fill="#3d3a30" font-family="Jua, sans-serif">제초</text>
-  <text x="22" y="31" text-anchor="middle" font-size="8.5" fill="#3d3a30" font-family="Jua, sans-serif">노동</text></svg>`;
+  <text x="22" y="17" text-anchor="middle" font-size="11" fill="#37352f" font-weight="700" font-family="-apple-system, sans-serif">제초</text>
+  <text x="22" y="31" text-anchor="middle" font-size="8.5" fill="#37352f" font-weight="600" font-family="-apple-system, sans-serif">노동</text></svg>`;
 // 풀 담는 자루: 삼베 자루 위로 뽑은 풀이 소복이
 $("sack").innerHTML = `<svg viewBox="0 0 32 36">
   <g id="sackLeaves">${tuft(11, 12.5, 8, GRASS, rng(3), 4)}${tuft(17, 12.5, 10, GRASS, rng(4), 5)}${tuft(22, 12.5, 7.5, GRASS, rng(5), 4)}</g>
@@ -341,11 +358,6 @@ const weeds = HOURS.map((_, i) => {
   scene.append(w, h);
   return { w, h, b };
 });
-const danger = Object.assign(document.createElement("div"), { className: "weed back",
-  innerHTML: `<svg viewBox="0 0 40 48">${weedSVG(DANGER_INK, 99, DANGER_FILL)}</svg>`,
-  title: "위험 풀: 뽑으면 안 되는 풀" });
-danger.style.bottom = (BACK + 6) + "px"; danger.style.zIndex = 1;
-scene.appendChild(danger);
 
 // 흙 묻은 자국 (위치는 고정, 진하기만 바뀜)
 $("mud").innerHTML = [[14, 46, 5], [36, 50, 4], [24, 54, 6], [42, 40, 3], [10, 36, 3], [30, 44, 3]]
@@ -372,44 +384,28 @@ function say(text, ms) {
 function hush() { clearTimeout(bubbleTimer); tempUntil = 0; $("bubble").classList.remove("show"); }
 const focusLeft = () => Math.max(0, (+localStorage.getItem(FOCUS_KEY) || 0) - Date.now());
 
-function level(today, pulledToday) {                   // 날짜별 뽑은 수를 모아서 자격 급수 계산
-  const log = JSON.parse(localStorage.getItem(LOG_KEY) || "{}");
-  log[today] = Math.max(log[today] || 0, pulledToday);
-  if (!simulated) localStorage.setItem(LOG_KEY, JSON.stringify(log));   // 흉내 낸 시간은 저장하지 않음
-  const total = Object.values(log).reduce((a, b) => a + b, 0);
-  const i = LEVELS.findIndex(([n]) => total >= n);
-  const next = LEVELS[i - 1];
-  return { name: LEVELS[i][1], total, toNext: next ? next[0] - total : 0, nextName: next && next[1] };
-}
-
 function render() {
   if (!scene.clientWidth) return;                    // 아직 화면에 안 그려졌으면 다음 번에
   const d = now(), today = key(d);
   const mins = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
   const off = d.getDay() === 0 || d.getDay() === 6 || HOLIDAYS.has(today);
   const { W, step } = layout();
-  const r = seed(today);
 
   let pulled = 0, progress = 0;
-  HOURS.forEach(h => {
-    if (mins >= (h + 1) * 60) pulled++;
-    else if (mins >= h * 60) progress = (mins - h * 60) / 60;
+  SLOTS.forEach(([a, b]) => {
+    if (mins >= b) pulled++;
+    else if (mins >= a) progress = (mins - a) / (b - a);
   });
   let state;
   if (off) { state = "off"; pulled = 0; progress = 0; }
-  else if (mins < START * 60) state = "before";
-  else if (mins >= END * 60) state = "done";
-  else if (Math.floor(mins / 60) === LUNCH) state = "lunch";
+  else if (mins < START) state = "before";
+  else if (mins >= END) state = "done";
+  else if (inLunch(mins)) state = "lunch";
   else state = "work";
   const total = HOURS.length;
   const focusing = focusLeft() > 0 && !off;
   document.documentElement.style.setProperty("--dur", focusing ? ".45s" : "1.2s");
 
-  // 오늘 구역(A~H)과 위험 풀 자리: 날짜마다 정해짐
-  $("area").textContent = off ? "" : `구역 ${"ABCDEFGH"[r % 8]}`;
-  const dIdx = 2 + (r >> 3) % Math.max(1, total - 3);  // 이 잡초 바로 앞 사이에 위험 풀
-  danger.style.left = (L + step * (dIdx - 0.5)) + "px";
-  danger.style.display = off ? "none" : "";
 
   weeds.forEach(({ w, h }, i) => {
     const isPulled = i < pulled;
@@ -461,20 +457,17 @@ function render() {
   char.classList.toggle("tugging", state === "work");
   $("mud").style.opacity = off || state === "before" ? 0 : Math.min(1, (pulled + progress) / total);
 
-  const lv = level(today, pulled);
-  $("grade").textContent = `제초 ${lv.name}`;
-  $("license").title = lv.nextName ? `제초 자격 · 지금까지 ${lv.total}포기 · ${lv.nextName}까지 ${lv.toNext}포기` : `제초 자격 · 지금까지 ${lv.total}포기 · 최고 급수`;
   $("count").innerHTML = `${pulled}/${total} <span>뽑음</span>`;
 
-  const left = END * 60 - mins, lh = Math.floor(left / 60), lm = Math.floor(left % 60);
+  const left = END - mins, lh = Math.floor(left / 60), lm = Math.floor(left % 60);
   let status;
   if (focusing) {
     const s = Math.ceil(focusLeft() / 1000);
     status = `집중 중 · <b>${pad(Math.floor(s / 60))}:${pad(s % 60)}</b> 남음`;
   } else status = ({
     off: "오늘은 쉬는 날",
-    before: `<b>${START}시</b>부터 제초 시작`,
-    lunch: `점심시간 · <b>${LUNCH + 1}시</b>에 다시`,
+    before: `<b>${hm(START)}</b>부터 제초 시작`,
+    lunch: `점심시간 · <b>${hm(LUNCH_END)}</b>에 다시`,
     done: `계량 끝 · 오늘 <b>${pulled}포기</b>`,
     work: `퇴근까지 <b>${lh ? lh + "시간 " : ""}${lm}분</b>`,
   })[state];
@@ -484,18 +477,14 @@ function render() {
 
   // 상황별 말풍선 (잠깐 띄우는 말풍선이 없을 때만)
   if (Date.now() > tempUntil) {
-    const nearDanger = state === "work" && pulled === dIdx && progress < 0.25;
     if (done) say("삐- 삐-");
     else if (state === "before") say("오늘은 제초!");
     else if (state === "lunch") say("점심 먹는 중");
     else if (state === "work" && d.getDay() === 5 && d.getHours() >= 16) say("금요일 회고!");
-    else if (nearDanger) say("위험 풀은 패스!");
     else if (state === "off") say("쉬는 날");
     else if (state === "work" && !focusing && Math.floor(Date.now() / 5000) % 3 === 0) say("풀… 풀……");
     else if (!focusing) hush();
   }
-  // 말풍선이 왼쪽 위에 뜨면 구역 표시는 잠깐 숨기기
-  $("area").style.opacity = cx < 140 && $("bubble").classList.contains("show") ? 0 : 1;
 }
 
 char.addEventListener("click", () => {                 // 누르면 힘껏 당기기
@@ -515,6 +504,27 @@ $("focus").addEventListener("click", () => {
   else { localStorage.setItem(FOCUS_KEY, Date.now() + FOCUS_MIN * 60000); say("집중!", 1500); }
   armFocusDone(); render();
 });
+
+// ••• 근무 시간 메뉴: 30분 단위로 고르면 저장하고 다시 그림 (잡초 수가 바뀌므로 새로 불러옴)
+function fill(sel, from, to, cur, extra) {
+  const opts = extra ? [`<option value="-1">${extra}</option>`] : [];
+  for (let m = from; m <= to; m += 30) opts.push(`<option value="${m / 60}">${hm(m)}</option>`);
+  sel.innerHTML = opts.join("");
+  sel.value = String(cur < 0 ? -1 : cur / 60);
+}
+fill($("setStart"), 6 * 60, 12 * 60, START);
+fill($("setEnd"), 13 * 60, 23 * 60, END);
+fill($("setLunch"), 11 * 60, 14 * 60, LUNCH, "없음");
+["setStart", "setEnd", "setLunch"].forEach(id => $(id).addEventListener("change", () => {
+  const v = { start: +$("setStart").value, end: +$("setEnd").value, lunch: +$("setLunch").value };
+  if (v.end <= v.start) v.end = v.start + 9;                          // 퇴근이 출근보다 빠르면 9시간 뒤로
+  localStorage.setItem(HOURS_KEY, JSON.stringify(v));
+  location.reload();
+}));
+const closeMenu = () => { $("menu").classList.remove("open"); $("more").classList.remove("open"); };
+$("more").addEventListener("click", e => { e.stopPropagation(); $("menu").classList.toggle("open"); $("more").classList.toggle("open"); });
+document.addEventListener("click", e => { if (!$("menu").contains(e.target) && e.target !== $("more")) closeMenu(); });
+if (P.get("menu")) { $("menu").classList.add("open"); $("more").classList.add("open"); }   // 확인용
 
 armFocusDone();
 render();
